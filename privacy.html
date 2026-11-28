@@ -16,33 +16,44 @@
 </header>
 <main class="doc">
 <h1>Privacy Policy</h1>
-<p class="meta">Last updated: November 23, 2026</p>
+<p class="meta">Last updated: November 28, 2026</p>
 
 <p>Pound for Pound is a virtual reality boxing game for Meta Quest made by NPC Theater ("we", "us"). This policy
-explains what information the game collects, why, who it's shared with, and how to ask us to delete it. We try to
-collect as little as we can, and none of it is sold.</p>
+explains what information the game collects, why, who it's shared with, and how to ask us to delete it. We collect
+what we need to run the game and make it better, we list all of it here, and none of it is sold.</p>
 
 <h2>The short version</h2>
 <ul>
-  <li>You don't create an account with us. The game makes an anonymous ID for you on first launch.</li>
-  <li>We never collect your real name, email address, contacts, location, voice or camera images.</li>
+  <li>You don't create an account with us. The game makes a game account for you on first launch and links it to your
+      Meta user ID and Horizon username.</li>
+  <li>We never collect your email address, phone number, contacts, location, voice or camera images.</li>
   <li>Some game data, such as how your head and controllers moved during a fight, can be sent to our servers to help
-      us tune the opponent and the punch-damage system. It's tied to your anonymous ID, not your identity.</li>
+      us tune the opponent and the punch-damage system. Uploads are labelled with your game account and your Meta user
+      ID and username, so we know whose they are and can delete them when you ask.</li>
+  <li>Pre-release test builds also send performance, error and crash reports so we can fix problems before release.</li>
   <li>You can ask us to delete your data at any time by emailing <a href="mailto:support@poundforpoundvr.com">support@poundforpoundvr.com</a>.</li>
 </ul>
 
 <h2>Information the game collects</h2>
 
-<h3>1. Your anonymous game account</h3>
+<h3>1. Your game account and Meta identity</h3>
 <p>On first launch the game creates a random identifier and uses it to sign in to Microsoft PlayFab, the service that
 stores game accounts and settings. PlayFab gives your account a player ID, and the game gives your boxer an
-auto-generated display name. This account isn't linked to your Meta account. PlayFab may also receive basic technical
-details about your headset (such as device model, operating system and memory) and, like any internet service, your IP
-address when the game connects.</p>
+auto-generated display name.</p>
+<p>When you play a copy from the Meta Horizon Store (including our private test channels), the game also asks Meta for
+your Meta user ID, your Horizon username and the display name on your Meta profile. The user ID is one Meta creates
+for our apps; it isn't the same number other companies' apps see. The game saves these in private data on your PlayFab
+account, which other players can't see. We do this so your account and recordings stay attached to you across
+sessions, so we can help you if you contact support, and so we can find and delete everything about you when you ask.
+Game events the game sends to PlayFab, such as a match result, carry the same IDs.</p>
+<p>PlayFab may also receive basic technical details about your headset (such as device model, operating system and
+memory), when a play session starts and ends, and, like any internet service, your IP address when the game
+connects.</p>
 
 <h3>2. Purchase check</h3>
-<p>When the game starts, it asks Meta whether your Meta account owns Pound for Pound. We only receive a yes or no. We
-don't receive your Meta username or user ID.</p>
+<p>When the game starts, it asks Meta whether your Meta account owns Pound for Pound. If it does, the game then reads
+your Meta user ID, Horizon username and display name as described in section 1. We don't receive your email address
+or payment details.</p>
 
 <h3>3. Gameplay and motion data</h3>
 <p>Boxing in VR means the game reads where your headset and controllers are. Most of that stays on your headset. Some
@@ -56,54 +67,91 @@ of it may be uploaded:</p>
   <li><strong>Fight recordings in test builds.</strong> In pre-release test builds (for example our private Alpha),
       each fight against the computer opponent is recorded and uploaded automatically: your head and controller motion,
       the opponent's motion, the punches and game events, your standing height and arm reach, the fighter and
-      difficulty you picked, and the game version. Public store builds don't record fights for upload unless we tell
-      you otherwise in a future update of this policy.</li>
+      difficulty you picked, the game version, and the diagnostics described in section 4. Public store builds don't
+      record fights for upload unless we tell you otherwise in a future update of this policy.</li>
+  <li><strong>Live corner in test builds.</strong> When the opponent's "Live" corner setting is on (the default in
+      test builds), the game sends a short summary of how the fight is going to our server every few seconds: for
+      example your stance and guard, how far apart you are, how often you punch and what lands, and the round clock.
+      Our server passes that summary to OpenAI, whose model suggests the opponent's next game plan. The summary doesn't
+      include your IDs, username or motion recordings. You can switch the live corner off in the single-player
+      settings. Public store builds don't use it.</li>
 </ul>
-<p>We use this data to make the opponent react more naturally and to grade punches more fairly. Uploads are tied to
-your anonymous PlayFab player ID.</p>
+<p>We use this data to make the opponent react more naturally and to grade punches more fairly. Every upload is
+labelled with your PlayFab player ID and, when Meta provides them, your Meta user ID, Horizon username and Meta display
+name. We use them to know whose recording it is, so we can tune the game with the right player in mind, answer support
+questions about a specific fight, and find and delete your recordings when you ask.</p>
 
-<h3>4. Passthrough (optional)</h3>
+<h3>4. Performance, error and crash reports (test builds only)</h3>
+<p>Pre-release test builds also collect diagnostics so we can find and fix stutters, bugs and crashes before the full
+release. Public store builds don't include this. While you're in a fight, a test build notes:</p>
+<ul>
+  <li>how smoothly the game is running every few seconds, and each noticeable stutter (how long it lasted and which
+      part of the game was running);</li>
+  <li>the headset's performance level and render resolution at the time;</li>
+  <li>when the game is paused or loses focus, when you take the headset off or put it back on, and when the headset or
+      a controller briefly loses tracking, with how long each lasted;</li>
+  <li>error messages from the game, with a short technical log of where in the code they happened.</li>
+</ul>
+<p>If the game crashes or freezes, the next time you open it, it sends a small crash report: the game version and
+build, which part of the game you were in, the last few seconds of performance numbers, the last error and a short list
+of recent technical log lines from the game. These reports don't contain audio or camera images.</p>
+<p>Diagnostics are uploaded with your fight recordings and carry the same IDs as section 3 (your PlayFab player ID,
+Meta user ID, Horizon username and display name), so we can match a problem to the fight and build it happened in, and
+delete it along with everything else when you ask.</p>
+
+<h3>5. Passthrough (optional)</h3>
 <p>If you turn on passthrough in the settings, the game asks for permission to use the headset cameras. It samples a
 tiny, very low-resolution version of the camera image on your headset to match the game's lighting to your room. Camera
 images are never saved or sent anywhere.</p>
 
-<h3>5. Stored on your headset only</h3>
+<h3>6. Stored on your headset only</h3>
 <p>Your settings, calibration (height, reach, floor height), play-area preferences, recent fight replays and game
 progress are saved on your headset. This stays on the device unless one of the uploads above includes it. Uninstalling
 the game removes it.</p>
 
 <h3>What we don't collect</h3>
-<p>We don't use advertising, analytics or tracking SDKs, we don't record audio, and there are no in-app purchases. The
-game doesn't use hand tracking, face tracking, eye tracking or Meta body tracking.</p>
+<p>We don't use any third-party advertising, analytics or tracking SDKs, we don't record audio, and there are no
+in-app purchases. The test-build reports in section 4 come from our own code and go only to our own private storage;
+they aren't shared with analytics or advertising companies. The game doesn't use hand tracking, face tracking, eye
+tracking or Meta body tracking.</p>
 
 <h2>Online play (coming later)</h2>
-<p>Online multiplayer isn't available yet. When it arrives, the game will need to use your Meta user ID and Horizon
-username so opponents can see who they're fighting, and your Meta block list so you're never matched with people you've
-blocked. A match will also send your head and controller movements to your opponent in real time so they can see your
-fighter move. We'll update this policy before that happens.</p>
+<p>Online multiplayer isn't available yet. When it arrives, the game will show your Horizon username to opponents so
+they can see who they're fighting, attach match results and ratings to your Meta user ID, and use your Meta block list
+so you're never matched with people you've blocked. A match will also send your head and controller movements to your
+opponent in real time so they can see your fighter move. We'll update this policy before that happens.</p>
 
 <h2>Who we share information with</h2>
-<p>We don't sell or rent your information, and we don't share it with advertisers. It's processed only by the service
-providers that run the game for us:</p>
+<p>We don't sell or rent your information, and we don't share it with advertisers. We don't give your Meta user ID,
+username or display name to anyone outside the service providers below. Your information is processed only by the
+service providers that run the game for us:</p>
 <ul>
-  <li><strong>Microsoft PlayFab</strong>: game accounts, settings and sign-in.</li>
-  <li><strong>Cloudflare</strong>: receives and stores uploaded recordings (Cloudflare Workers and R2 storage).</li>
-  <li><strong>Meta</strong>: purchase check and, later, online features, under
-      <a href="https://www.meta.com/legal/privacy-policy/">Meta's privacy policy</a>.</li>
+  <li><strong>Microsoft PlayFab</strong>: game accounts, settings, sign-in, and the private link between your game
+      account and your Meta user ID and username.</li>
+  <li><strong>Cloudflare</strong>: receives and stores uploaded recordings and test-build reports (Cloudflare Workers
+      and R2 storage).</li>
+  <li><strong>Meta</strong>: the purchase check, providing your Meta user ID, username and display name to the game,
+      and, later, online features, under <a href="https://www.meta.com/legal/privacy-policy/">Meta's privacy policy</a>.</li>
+  <li><strong>OpenAI</strong>: in test builds only, receives the live-corner fight summaries described in section 3,
+      through our server and without your IDs.</li>
 </ul>
 <p>We may also disclose information if the law requires it.</p>
 
 <h2>How long we keep it</h2>
-<p>Uploaded recordings are kept for up to 3 years and then deleted, or sooner if you ask. Your PlayFab account is kept
-while you play and deleted when you ask us, or after 3 years without any sign-in.</p>
+<p>Uploaded recordings and test-build reports are kept for up to 3 years and then deleted, or sooner if you ask. Your
+PlayFab account, and the Meta user ID and username saved with it, are kept while you play and deleted when you ask us,
+or after 3 years without any sign-in.</p>
 
 <h2>Your choices and deleting your data</h2>
 <ul>
   <li>Don't press RECORD on the heavy bag if you don't want a bag recording uploaded.</li>
+  <li>In test builds, fight recordings and the reports in section 4 upload automatically, and there's no in-game switch
+      for this yet. If you'd rather not take part, email us and we'll take you off the test and delete what we hold.</li>
   <li>To have your data deleted, or to ask what we hold about you, email
-      <a href="mailto:support@poundforpoundvr.com">support@poundforpoundvr.com</a> with the subject "Delete my data". Include your
-      boxer's display name (shown in the game menu) so we can find your account. We'll delete your PlayFab account and
-      every recording linked to it within 30 days and confirm by email.</li>
+      <a href="mailto:support@poundforpoundvr.com">support@poundforpoundvr.com</a> with the subject "Delete my data". Include
+      your Horizon username, or your boxer's display name (shown in the game menu), so we can find your account. We'll
+      delete your PlayFab account, the Meta user ID and username saved with it, and every recording, report and crash
+      report linked to it within 30 days, and confirm by email.</li>
   <li>Depending on where you live (for example the EU, UK or California), you may have additional rights, such as
       access, correction, deletion and objection. Contact us at the same address to use them.</li>
 </ul>
@@ -114,7 +162,7 @@ while you play and deleted when you ask us, or after 3 years without any sign-in
 
 <h2>Security</h2>
 <p>Data is sent over encrypted connections, and uploads are accepted only from a signed-in game session. Stored
-recordings are kept in private storage that only we can access.</p>
+recordings and reports are kept in private storage that only we can access.</p>
 
 <h2>Changes to this policy</h2>
 <p>If we change what the game collects, we'll update this page and the date at the top before the change reaches
