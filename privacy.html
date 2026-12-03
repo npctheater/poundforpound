@@ -16,7 +16,7 @@
 </header>
 <main class="doc">
 <h1>Privacy Policy</h1>
-<p class="meta">Last updated: November 28, 2026</p>
+<p class="meta">Last updated: December 3, 2026</p>
 
 <p>Pound for Pound is a virtual reality boxing game for Meta Quest made by NPC Theater ("we", "us"). This policy
 explains what information the game collects, why, who it's shared with, and how to ask us to delete it. We collect
@@ -27,11 +27,15 @@ what we need to run the game and make it better, we list all of it here, and non
   <li>You don't create an account with us. The game makes a game account for you on first launch and links it to your
       Meta user ID and Horizon username.</li>
   <li>We never collect your email address, phone number, contacts, location, voice or camera images.</li>
-  <li>Some game data, such as how your head and controllers moved during a fight, can be sent to our servers to help
-      us tune the opponent and the punch-damage system. Uploads are labelled with your game account and your Meta user
-      ID and username, so we know whose they are and can delete them when you ask.</li>
+  <li>Gameplay motion uploads are just three floating points in space—your head and two hands (position and
+      rotation)—never video, audio or pictures of your room. We use them to tune the opponent and the punch-damage
+      system, and label each upload with your game account, Meta user ID and Horizon username so we know whose it is
+      and can delete it on request.</li>
   <li>Pre-release test builds also send performance, error and crash reports so we can fix problems before release.</li>
-  <li>You can ask us to delete your data at any time by emailing <a href="mailto:support@poundforpoundvr.com">support@poundforpoundvr.com</a>.</li>
+  <li>You can turn off all fight, bag and diagnostic uploads at any time in-game under <strong>Settings → DATA &amp;
+      PRIVACY</strong>, and tap <strong>Delete My Uploaded Data</strong> right in your headset to erase your uploaded
+      cloud recordings and switch uploads off. For full account deletion or help, email
+      <a href="mailto:support@poundforpoundvr.com">support@poundforpoundvr.com</a>.</li>
 </ul>
 
 <h2>Information the game collects</h2>
@@ -56,19 +60,22 @@ your Meta user ID, Horizon username and display name as described in section 1. 
 or payment details.</p>
 
 <h3>3. Gameplay and motion data</h3>
-<p>Boxing in VR means the game reads where your headset and controllers are. Most of that stays on your headset. Some
-of it may be uploaded:</p>
+<p>Boxing in VR means the game tracks three floating points in space—your head and two hands (the position and rotation
+of your headset and controllers). It never records video, audio or pictures of your room. Most of that motion stays on
+your headset, and you can opt out of uploads at any time in <strong>Settings → DATA &amp; PRIVACY</strong>. When
+uploads are on, the game may send:</p>
 <ul>
-  <li><strong>Heavy-bag recordings, only when you press RECORD.</strong> The bag menu has a RECORD button. A
-      recording is up to about 60 seconds and includes the position and rotation of your headset and controllers,
-      where and when your punches hit the bag, your calibrated standing height and arm reach, the size of your cleared
-      play area (its four corners, nothing about your room), your headset model, the game version and the reason you
-      chose for recording.</li>
+  <li><strong>Heavy-bag recordings, only when you press RECORD.</strong> The bag menu has a RECORD button (when uploads
+      are enabled in <strong>Settings → DATA &amp; PRIVACY</strong>). A recording is up to about 60 seconds and includes
+      those three floating points (the position and rotation of your head and two hands), where and when your punches
+      hit the bag, your calibrated standing height and arm reach, the size of your cleared play area (its four corners,
+      nothing about your room), your headset model, the game version and the reason you chose for recording.</li>
   <li><strong>Fight recordings in test builds.</strong> In pre-release test builds (for example our private Alpha),
-      each fight against the computer opponent is recorded and uploaded automatically: your head and controller motion,
-      the opponent's motion, the punches and game events, your standing height and arm reach, the fighter and
-      difficulty you picked, the game version, and the diagnostics described in section 4. Public store builds don't
-      record fights for upload unless we tell you otherwise in a future update of this policy.</li>
+      each fight against the computer opponent is recorded and uploaded automatically unless you opt out in
+      <strong>Settings → DATA &amp; PRIVACY</strong>: those three floating points (your head and two hands), the
+      opponent's motion, the punches and game events, your standing height and arm reach, the fighter and difficulty
+      you picked, the game version, and the diagnostics described in section 4. Public store builds don't record fights
+      for upload unless we tell you otherwise in a future update of this policy.</li>
   <li><strong>Live corner in test builds.</strong> When the opponent's "Live" corner setting is on (the default in
       test builds), the game sends a short summary of how the fight is going to our server every few seconds: for
       example your stance and guard, how far apart you are, how often you punch and what lands, and the round clock.
@@ -83,7 +90,8 @@ questions about a specific fight, and find and delete your recordings when you a
 
 <h3>4. Performance, error and crash reports (test builds only)</h3>
 <p>Pre-release test builds also collect diagnostics so we can find and fix stutters, bugs and crashes before the full
-release. Public store builds don't include this. While you're in a fight, a test build notes:</p>
+release (unless you opt out in <strong>Settings → DATA &amp; PRIVACY</strong>). Public store builds don't include this.
+While you're in a fight, a test build notes:</p>
 <ul>
   <li>how smoothly the game is running every few seconds, and each noticeable stutter (how long it lasted and which
       part of the game was running);</li>
@@ -99,21 +107,31 @@ of recent technical log lines from the game. These reports don't contain audio o
 Meta user ID, Horizon username and display name), so we can match a problem to the fight and build it happened in, and
 delete it along with everything else when you ask.</p>
 
-<h3>5. Passthrough (optional)</h3>
-<p>If you turn on passthrough in the settings, the game asks for permission to use the headset cameras. It samples a
-tiny, very low-resolution version of the camera image on your headset to match the game's lighting to your room. Camera
-images are never saved or sent anywhere.</p>
+<h3>5. Passthrough and headset cameras (optional)</h3>
+<p>If you turn on Passthrough in the settings, Horizon OS shows a "headset cameras" permission prompt so the game can
+match the boxer's lighting to your room. If you allow it, the game only samples a tiny, blurry brightness and color
+average locally on your headset—we never take, save or send screenshots or camera images anywhere. If you deny the
+prompt, Passthrough still works normally with neutral lighting.</p>
 
-<h3>6. Stored on your headset only</h3>
+<h3>6. Spatial data, storage and what stays on your headset</h3>
 <p>Your settings, calibration (height, reach, floor height), play-area preferences, recent fight replays and game
-progress are saved on your headset. This stays on the device unless one of the uploads above includes it. Uninstalling
-the game removes it.</p>
+progress are saved on your headset. If Horizon OS asks for spatial/room data (for fitting the ring to your room) or
+local storage access, any room/play-area info and saved fight replays stay strictly on your headset and never leave
+it—outside the cleared four-corner play-area dimensions explicitly noted for manual heavy-bag recordings in section 3.
+Uninstalling the game removes this local data.</p>
 
-<h3>What we don't collect</h3>
+<h3>What we don't collect (and headset permissions you may see)</h3>
 <p>We don't use any third-party advertising, analytics or tracking SDKs, we don't record audio, and there are no
 in-app purchases. The test-build reports in section 4 come from our own code and go only to our own private storage;
-they aren't shared with analytics or advertising companies. The game doesn't use hand tracking, face tracking, eye
-tracking or Meta body tracking.</p>
+they aren't shared with analytics or advertising companies. Face tracking and eye tracking are never used.</p>
+<p>Two additional tracking permissions appear in the app package for Quest compatibility and optional features, even
+though they aren't active during single-player play:</p>
+<ul>
+  <li><strong>Hand tracking</strong> is declared in the package only so Horizon OS lets the game boot with controllers
+      asleep. The game never turns hand tracking on and never reads hand-skeleton data.</li>
+  <li><strong>Meta body tracking</strong> is declared only for an optional multiplayer/fallback path and is not turned
+      on during single-player fights.</li>
+</ul>
 
 <h2>Online play (coming later)</h2>
 <p>Online multiplayer isn't available yet. When it arrives, the game will show your Horizon username to opponents so
@@ -144,14 +162,20 @@ or after 3 years without any sign-in.</p>
 
 <h2>Your choices and deleting your data</h2>
 <ul>
-  <li>Don't press RECORD on the heavy bag if you don't want a bag recording uploaded.</li>
-  <li>In test builds, fight recordings and the reports in section 4 upload automatically, and there's no in-game switch
-      for this yet. If you'd rather not take part, email us and we'll take you off the test and delete what we hold.</li>
-  <li>To have your data deleted, or to ask what we hold about you, email
-      <a href="mailto:support@poundforpoundvr.com">support@poundforpoundvr.com</a> with the subject "Delete my data". Include
-      your Horizon username, or your boxer's display name (shown in the game menu), so we can find your account. We'll
-      delete your PlayFab account, the Meta user ID and username saved with it, and every recording, report and crash
-      report linked to it within 30 days, and confirm by email.</li>
+  <li><strong>Opt out of uploads in-game at any time.</strong> Open <strong>Settings → DATA &amp; PRIVACY</strong> in
+      the headset to opt out of all fight, heavy-bag and diagnostic uploads. Your local settings, calibration and
+      recorded fights stay on your headset, and you can keep playing normally.</li>
+  <li><strong>Delete your uploaded data in-game.</strong> On the same <strong>Settings → DATA &amp; PRIVACY</strong>
+      screen, tap <strong>Delete My Uploaded Data</strong> right inside your headset to delete your uploaded cloud
+      recordings and reports and turn uploads off.</li>
+  <li><strong>Heavy-bag recordings are manual.</strong> Even with uploads on, nothing is sent from the heavy bag unless
+      you press RECORD.</li>
+  <li><strong>Full account deletion or help by email.</strong> To delete your PlayFab game account (including the Meta
+      user ID and Horizon username saved with it) along with any recordings, reports and crash reports linked to it, or
+      to ask what we hold about you, email
+      <a href="mailto:support@poundforpoundvr.com">support@poundforpoundvr.com</a> with the subject "Delete my data".
+      Include your Horizon username, or your boxer's display name (shown in the game menu), so we can find your
+      account. We'll delete everything linked to it within 30 days and confirm by email.</li>
   <li>Depending on where you live (for example the EU, UK or California), you may have additional rights, such as
       access, correction, deletion and objection. Contact us at the same address to use them.</li>
 </ul>
