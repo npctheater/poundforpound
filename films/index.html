@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="darkreader-lock">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0b0a0c">
+<meta name="films-api" content="https://films.poundforpoundvr.com">
+<title>Fight Films Locker · Pound for Pound</title>
+<meta name="description" content="Private Fight Films locker for Pound for Pound VR boxing clips on Meta Quest.">
+<link rel="icon" href="../img/icon-192.png">
+<link rel="apple-touch-icon" href="../img/logo-180.png">
+<link rel="preload" href="../fonts/Anton-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="films.css?v=1">
+</head>
+<body>
+
+<header class="fl-topbar">
+  <div class="fl-topbar-inner">
+    <a class="fl-brand" href="../index.html" aria-label="Pound for Pound home">
+      <img src="../img/logo-rim-sm.webp" alt="" width="34" height="42">
+      <span class="fl-brand-text">
+        <span class="fl-brand-title">Pound for Pound</span>
+        <span class="fl-brand-sub">Fight Films</span>
+      </span>
+    </a>
+    <div class="fl-topbar-actions">
+      <a class="fl-nav-link" id="top-home-link" href="../index.html">Main Site</a>
+      <button type="button" class="fl-lock-btn" id="top-lock-btn" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+        <span>Lock</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main class="fl-main" id="main">
+
+  <!-- STATE 1: PRIVATE PASSCODE GATE -->
+  <section class="fl-gate-wrap" id="view-gate" aria-labelledby="gate-heading">
+    <div class="fl-locker-card" id="gate-card">
+      <span class="fl-locker-tape fl-locker-tape-l" aria-hidden="true"></span>
+      <span class="fl-locker-tape fl-locker-tape-r" aria-hidden="true"></span>
+
+      <p class="fl-gate-kicker" id="gate-heading">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+        <span>Fight Films Locker</span>
+      </p>
+
+      <div class="fl-gate-handle-row" id="gate-handle-display" hidden>
+        <h1 class="fl-gate-handle" id="gate-handle-value"></h1>
+        <button type="button" class="fl-switch-btn" id="gate-switch-btn">Switch handle</button>
+      </div>
+
+      <p class="fl-gate-sub">Enter your private 6-character headset passcode to stream and download your clips.</p>
+
+      <form id="gate-form" novalidate>
+        <div class="fl-field" id="gate-handle-field">
+          <label class="fl-field-label" for="gate-handle-input">Player Handle</label>
+          <div class="fl-handle-input-wrap">
+            <span class="fl-handle-at" aria-hidden="true">@</span>
+            <input
+              class="fl-handle-input"
+              id="gate-handle-input"
+              name="handle"
+              type="text"
+              inputmode="text"
+              autocomplete="username"
+              autocapitalize="none"
+              spellcheck="false"
+              maxlength="32"
+              placeholder="southpaw99"
+              required
+            >
+          </div>
+        </div>
+
+        <div class="fl-field">
+          <span class="fl-field-label" id="code-label">6-Character Passcode</span>
+          <div class="fl-code-grid" role="group" aria-labelledby="code-label">
+            <input class="fl-code-cell" type="text" maxlength="1" inputmode="text" autocapitalize="characters" autocomplete="one-time-code" spellcheck="false" aria-label="Passcode character 1">
+            <input class="fl-code-cell" type="text" maxlength="1" inputmode="text" autocapitalize="characters" autocomplete="off" spellcheck="false" aria-label="Passcode character 2">
+            <input class="fl-code-cell" type="text" maxlength="1" inputmode="text" autocapitalize="characters" autocomplete="off" spellcheck="false" aria-label="Passcode character 3">
+            <span class="fl-code-dash" aria-hidden="true"></span>
+            <input class="fl-code-cell" type="text" maxlength="1" inputmode="text" autocapitalize="characters" autocomplete="off" spellcheck="false" aria-label="Passcode character 4">
+            <input class="fl-code-cell" type="text" maxlength="1" inputmode="text" autocapitalize="characters" autocomplete="off" spellcheck="false" aria-label="Passcode character 5">
+            <input class="fl-code-cell" type="text" maxlength="1" inputmode="text" autocapitalize="characters" autocomplete="off" spellcheck="false" aria-label="Passcode character 6">
+          </div>
+        </div>
+
+        <button type="submit" class="pad pad-red pad-lg fl-gate-submit" id="gate-submit">
+          <span class="tape">Unlock Locker</span>
+        </button>
+
+        <div class="fl-gate-alert" id="gate-alert" role="alert" hidden></div>
+
+        <div class="fl-gate-demo-hint" id="gate-demo-hint" hidden>
+          <span>Demo code: <code>P4P-92K</code></span>
+          <button type="button" class="fl-demo-fill" id="demo-fill-btn">Fill &amp; Unlock</button>
+        </div>
+      </form>
+
+      <p class="fl-gate-helper">Find your 6-character code on the Fight Films desk in Pound for Pound on Quest.</p>
+      <p class="fl-gate-privacy">Private tape vault · Auto-expires after 30 days</p>
+    </div>
+  </section>
+
+  <!-- STATE 2: UNLOCKED VIDEO VAULT -->
+  <section id="view-vault" aria-labelledby="vault-handle" hidden>
+    <div class="fl-vault-head">
+      <div class="fl-vault-row-top">
+        <div class="fl-vault-identity">
+          <h1 class="fl-vault-handle" id="vault-handle"></h1>
+          <div class="fl-vault-badges">
+            <span class="fl-chip fl-chip-gold" id="vault-count">0 Clips</span>
+            <span class="tape tape-gold" id="vault-demo-badge" hidden>Demo Preview</span>
+          </div>
+        </div>
+        <div class="fl-filters" role="group" aria-label="Filter clips by aspect ratio">
+          <button type="button" class="fl-filter-btn" data-filter="all" aria-pressed="true">All</button>
+          <button type="button" class="fl-filter-btn" data-filter="9:16" aria-pressed="false">9:16 Shorts</button>
+          <button type="button" class="fl-filter-btn" data-filter="16:9" aria-pressed="false">16:9 Wide</button>
+        </div>
+      </div>
+      <div class="fl-vault-row-bottom">
+        <p class="fl-vault-retention">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2" stroke-linecap="round"/></svg>
+          <span>Stored privately for 30 days · Tap any clip to play</span>
+        </p>
+      </div>
+    </div>
+
+    <div class="fl-grid" id="film-grid" aria-live="polite"></div>
+
+    <div class="fl-empty-card" id="vault-empty" hidden>
+      <h2>No clips in this view</h2>
+      <p>Export a 9:16 short or 16:9 replay from the Fight Films desk in Pound for Pound on Quest and it will appear here automatically.</p>
+    </div>
+  </section>
+
+  <!-- FALLBACK 404 VIEW (non-handle broken paths) -->
+  <section id="view-not-found" hidden>
+    <div class="fl-empty-card">
+      <h2>Page Not Found</h2>
+      <p>That link doesn't match a Pound for Pound page or Fight Films locker handle.</p>
+      <div class="fl-empty-actions">
+        <a class="pad pad-red pad-sm" href="../index.html"><span class="tape">Back to Home</span></a>
+        <a class="pad pad-sm" href="index.html">Open Fight Films Locker</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- INLINE VIDEO PLAYER MODAL -->
+<div class="fl-modal" id="player-modal" role="dialog" aria-modal="true" aria-labelledby="modal-bout" hidden>
+  <div class="fl-modal-dialog" id="player-dialog">
+    <div class="fl-modal-top">
+      <div class="fl-modal-head-copy">
+        <h2 class="fl-modal-bout" id="modal-bout"></h2>
+        <span class="fl-modal-pill" id="modal-pill">9:16 SHORT</span>
+      </div>
+      <button type="button" class="fl-modal-close" id="modal-close" aria-label="Close video player">&times;</button>
+    </div>
+    <div class="fl-modal-stage">
+      <video id="modal-video" controls playsinline preload="auto"></video>
+    </div>
+    <div class="fl-modal-foot">
+      <div class="fl-modal-meta">
+        <p class="fl-modal-title" id="modal-title"></p>
+        <p class="fl-modal-sub" id="modal-sub"></p>
+      </div>
+      <div class="fl-modal-actions">
+        <a class="pad pad-red fl-dl-btn" id="modal-download" href="#" download>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5M4 19h16" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>Download MP4</span>
+        </a>
+        <div id="modal-delete-wrap" style="display:flex;gap:6px;align-items:center"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="fl-toast" id="fl-toast" role="status" aria-live="polite" hidden></div>
+
+<footer class="fl-footer">
+  <a href="../index.html">Pound for Pound</a>
+  <a href="../privacy.html">Privacy Policy</a>
+  <a href="https://discord.gg/79pS4wsPqN" rel="noopener">Discord</a>
+</footer>
+
+<script type="module" src="films.js?v=1"></script>
+</body>
+</html>
