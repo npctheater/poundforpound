@@ -13,7 +13,7 @@
 <link rel="icon" href="../img/icon-192.png">
 <link rel="apple-touch-icon" href="../img/logo-180.png">
 <link rel="preload" href="../fonts/Anton-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="films.css?v=1">
+<link rel="stylesheet" href="films.css?v=2">
 </head>
 <body>
 
@@ -54,7 +54,7 @@
         <button type="button" class="fl-switch-btn" id="gate-switch-btn">Switch handle</button>
       </div>
 
-      <p class="fl-gate-sub">Enter your private 6-character headset passcode to stream and download your clips.</p>
+      <p class="fl-gate-sub">Enter your private headset code to stream and download your clips.</p>
 
       <form id="gate-form" novalidate>
         <div class="fl-field" id="gate-handle-field">
@@ -78,15 +78,23 @@
         </div>
 
         <div class="fl-field">
-          <span class="fl-field-label" id="code-label">6-Character Passcode</span>
-          <div class="fl-code-grid" role="group" aria-labelledby="code-label">
-            <input class="fl-code-cell" type="text" maxlength="1" inputmode="text" autocapitalize="characters" autocomplete="one-time-code" spellcheck="false" aria-label="Passcode character 1">
-            <input class="fl-code-cell" type="text" maxlength="1" inputmode="text" autocapitalize="characters" autocomplete="off" spellcheck="false" aria-label="Passcode character 2">
-            <input class="fl-code-cell" type="text" maxlength="1" inputmode="text" autocapitalize="characters" autocomplete="off" spellcheck="false" aria-label="Passcode character 3">
-            <span class="fl-code-dash" aria-hidden="true"></span>
-            <input class="fl-code-cell" type="text" maxlength="1" inputmode="text" autocapitalize="characters" autocomplete="off" spellcheck="false" aria-label="Passcode character 4">
-            <input class="fl-code-cell" type="text" maxlength="1" inputmode="text" autocapitalize="characters" autocomplete="off" spellcheck="false" aria-label="Passcode character 5">
-            <input class="fl-code-cell" type="text" maxlength="1" inputmode="text" autocapitalize="characters" autocomplete="off" spellcheck="false" aria-label="Passcode character 6">
+          <label class="fl-field-label" for="gate-passcode-input">Two-Word Code</label>
+          <div class="fl-passcode-wrap">
+            <svg class="fl-passcode-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8.5" cy="12" r="4"/><path d="M12.5 12H21m-3 0v3m-3-3v2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <input
+              class="fl-passcode-input"
+              id="gate-passcode-input"
+              name="passcode"
+              type="text"
+              inputmode="text"
+              autocapitalize="none"
+              autocorrect="off"
+              spellcheck="false"
+              autocomplete="off"
+              maxlength="48"
+              placeholder="e.g. disco-walrus-7"
+              required
+            >
           </div>
         </div>
 
@@ -97,12 +105,12 @@
         <div class="fl-gate-alert" id="gate-alert" role="alert" hidden></div>
 
         <div class="fl-gate-demo-hint" id="gate-demo-hint" hidden>
-          <span>Demo code: <code>P4P-92K</code></span>
+          <span>Demo code: <code>disco-walrus-7</code></span>
           <button type="button" class="fl-demo-fill" id="demo-fill-btn">Fill &amp; Unlock</button>
         </div>
       </form>
 
-      <p class="fl-gate-helper">Find your 6-character code on the Fight Films desk in Pound for Pound on Quest.</p>
+      <p class="fl-gate-helper">Find your code on the Fight Films desk in Pound for Pound on Quest (like disco-walrus-7). Spaces or hyphens both work.</p>
       <p class="fl-gate-privacy">Private tape vault · Auto-expires after 30 days</p>
     </div>
   </section>
@@ -191,6 +199,6 @@
   <a href="https://discord.gg/79pS4wsPqN" rel="noopener">Discord</a>
 </footer>
 
-<script type="module" src="films.js?v=1"></script>
+<script type="module" src="films.js?v=2"></script>
 </body>
 </html>

@@ -381,46 +381,47 @@ a:hover { color: #ffd094; }
 }
 .fl-handle-input::placeholder { color: #67605a; }
 
-/* 6-character passcode slots: XXX — XXX */
-.fl-code-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr)) auto repeat(3, minmax(0, 1fr));
+/* Two-word-number passphrase well */
+.fl-passcode-wrap {
+  display: flex;
   align-items: center;
-  gap: 8px;
-}
-.fl-code-dash {
-  width: 12px;
-  height: 3px;
-  border-radius: 2px;
-  background: rgba(231, 184, 88, .55);
-  justify-self: center;
-}
-.fl-code-cell {
-  width: 100%;
-  min-width: 0;
-  height: 58px;
-  padding: 0;
-  text-align: center;
-  text-transform: uppercase;
-  border-radius: 10px;
-  border: 1.5px solid rgba(236, 229, 210, .2);
+  gap: 10px;
   background: var(--well);
-  color: var(--cream);
-  font: 400 28px/1 var(--display);
-  letter-spacing: .04em;
-  caret-color: var(--amber);
+  border: 1.5px solid rgba(236, 229, 210, .22);
+  border-radius: 10px;
+  padding: 0 14px;
   box-shadow: inset 0 3px 8px rgba(0, 0, 0, .65);
-  transition: border-color .14s ease, box-shadow .14s ease, background .14s ease;
+  transition: border-color .15s ease, box-shadow .15s ease, background .15s ease;
 }
-.fl-code-cell:focus {
-  outline: none;
+.fl-passcode-wrap:focus-within {
   border-color: var(--amber);
   background: #120f14;
   box-shadow: inset 0 2px 6px rgba(0, 0, 0, .5), 0 0 0 3px rgba(255, 179, 92, .22);
 }
-.fl-code-cell.has-val {
-  border-color: rgba(231, 184, 88, .48);
+.fl-passcode-icon {
+  width: 20px;
+  height: 20px;
+  flex: none;
+  stroke: var(--gold);
+  fill: none;
+  stroke-width: 2;
+  opacity: .88;
+}
+.fl-passcode-input {
+  width: 100%;
+  min-width: 0;
+  min-height: 56px;
+  background: transparent;
+  border: 0;
   color: #fff8ea;
+  font: 600 clamp(20px, 3vw, 23px)/1.2 var(--label);
+  letter-spacing: .06em;
+  outline: none;
+}
+.fl-passcode-input::placeholder {
+  color: #6a625b;
+  font-weight: 600;
+  letter-spacing: .04em;
 }
 
 .fl-gate-submit {
@@ -1151,9 +1152,7 @@ a:hover { color: #ffd094; }
 
   .fl-main { padding: 14px 14px 40px; }
   .fl-locker-card { padding: 26px 18px 22px; }
-  .fl-code-grid { gap: 5px; }
-  .fl-code-cell { height: 52px; font-size: 24px; border-radius: 8px; }
-  .fl-code-dash { width: 9px; }
+  .fl-passcode-input { min-height: 52px; font-size: 20px; }
 
   .fl-vault-head { padding: 13px 14px; gap: 10px; margin-bottom: 14px; }
   .fl-vault-row-top { align-items: flex-start; gap: 10px; }

@@ -15,8 +15,14 @@ const RESERVED_SEGMENTS = new Set([
 
 const STATIC_EXT_RE = /\.(?:html?|css|m?js|webp|png|jpe?g|gif|svg|ico|mp4|webm|m4a|woff2?|ttf|json|xml|txt|map)$/i;
 const HANDLE_RE = /^[a-z0-9_.-]{3,32}$/;
-const DEMO_PASSCODE = 'P4P92K';
+const DEMO_PASSCODE_DISPLAY = 'disco-walrus-7';
+const DEMO_PASSCODE_NORM = 'discowalrus7';
 const SESSION_PREFIX = 'p4p_films_session_v1:';
+
+function normalizePasscode(raw) {
+  if (typeof raw !== 'string') return '';
+  return raw.trim().toLowerCase().replace(/[\s_-]+/g, '');
+}
 
 // Derive site root from this script's URL (/films/films.js -> /)
 const SCRIPT_URL = new URL(import.meta.url);
@@ -289,7 +295,7 @@ function initFightFilms() {
   const elGateHandleField = document.getElementById('gate-handle-field');
   const elGateHandleInput = document.getElementById('gate-handle-input');
   const elGateForm = document.getElementById('gate-form');
-  const elCodeCells = [...document.querySelectorAll('.fl-code-cell')];
+  const elPasscodeInput = document.getElementById('gate-passcode-input');
   const elGateSubmit = document.getElementById('gate-submit');
   const elGateAlert = document.getElementById('gate-alert');
   const elGateDemoHint = document.getElementById('gate-demo-hint');
@@ -382,16 +388,14 @@ function initFightFilms() {
     state.rateLimitTimer = setInterval(render, 1000);
   }
 
-  function getPasscodeValue() {
-    return elCodeCells.map((c) => c.value.trim().toUpperCase()).join('');
+  function getPasscodeRaw() {
+    return elPasscodeInput ? elPasscodeInput.value.trim() : '';
   }
 
   function setPasscodeValue(code) {
-    const clean = String(code || '').replace(/[^a-zA-Z0-9]/g, '').toUpperCase().slice(0, 6);
-    elCodeCells.forEach((cell, idx) => {
-      cell.value = clean[idx] || '';
-      cell.classList.toggle('has-val', Boolean(cell.value));
-    });
+    if (elPasscodeInput) {
+      elPasscodeInput.value = String(code || '');
+    }
   }
 
   function renderGate() {
@@ -418,8 +422,8 @@ function initFightFilms() {
     }
 
     setTimeout(() => {
-      if (hasLockedHandle && elCodeCells[0]) {
-        elCodeCells[0].focus();
+      if (hasLockedHandle && elPasscodeInput) {
+        elPasscodeInput.focus();
       } else if (!hasLockedHandle && elGateHandleInput) {
         elGateHandleInput.focus();
       }
@@ -620,11 +624,11 @@ function initFightFilms() {
       return;
     }
 
-    const passcode = getPasscodeValue();
-    if (!/^[A-Z0-9]{6}$/.test(passcode)) {
-      showAlert('Enter all 6 characters of your Fight Films passcode.', { shake: true });
-      const firstEmpty = elCodeCells.find((c) => !c.value) || elCodeCells[0];
-      if (firstEmpty) firstEmpty.focus();
+    const rawPasscode = getPasscodeRaw();
+    const normPasscode = normalizePasscode(rawPasscode);
+    if (!/^[a-z0-9]{6,40}$/.test(normPasscode)) {
+      showAlert('Enter your Fight Films code from Quest (like disco-walrus-7).', { shake: true });
+      if (elPasscodeInput) elPasscodeInput.focus();
       return;
     }
 
@@ -632,8 +636,8 @@ function initFightFilms() {
     state.editingHandle = false;
 
     if (state.demo) {
-      if (passcode !== DEMO_PASSCODE) {
-        showAlert('Wrong demo passcode. Use P4P-92K to unlock the preview locker.', { shake: true });
+      if (normPasscode !== DEMO_PASSCODE_NORM) {
+        showAlert(`Wrong demo code. Try ${DEMO_PASSCODE_DISPLAY} to unlock the preview locker.`, { shake: true });
         return;
       }
       state.token = 'demo-session';
@@ -652,7 +656,7 @@ function initFightFilms() {
       const resp = await fetch(`${apiBase}/v1/films/unlock`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ handle: targetHandle, passcode }),
+        body: JSON.stringify({ handle: targetHandle, passcode: rawPasscode }),
       });
 
       const data = await resp.json().catch(() => ({}));
@@ -670,9 +674,11 @@ function initFightFilms() {
         return;
       }
       if (resp.status === 401) {
-        showAlert('That 6-character passcode did not match. Check the Fight Films desk in Pound for Pound on Quest.', { shake: true });
-        setPasscodeValue('');
-        if (elCodeCells[0]) elCodeCells[0].focus();
+        showAlert('That code did not match. Check the Fight Films desk in Pound for Pound on Quest.', { shake: true });
+        if (elPasscodeInput) {
+          elPasscodeInput.focus();
+          elPasscodeInput.select();
+        }
         return;
       }
       if (!resp.ok || !data.ok || !data.token) {
@@ -761,62 +767,12 @@ function initFightFilms() {
     }
   }
 
-  // ---------- passcode cell ergonomics ----------
-  elCodeCells.forEach((cell, idx) => {
-    cell.addEventListener('input', () => {
+  // ---------- passphrase input ergonomics ----------
+  if (elPasscodeInput) {
+    elPasscodeInput.addEventListener('input', () => {
       clearAlert();
-      const cleaned = cell.value.replace(/[^a-zA-Z0-9]/g, '').toUpperCase();
-      if (cleaned.length > 1) {
-        // Handle autofill or multi-char paste directly into a single input
-        const chars = cleaned.slice(0, elCodeCells.length - idx);
-        for (let i = 0; i < chars.length; i++) {
-          elCodeCells[idx + i].value = chars[i];
-          elCodeCells[idx + i].classList.add('has-val');
-        }
-        const nextFocus = Math.min(elCodeCells.length - 1, idx + chars.length);
-        elCodeCells[nextFocus].focus();
-        return;
-      }
-      cell.value = cleaned;
-      cell.classList.toggle('has-val', Boolean(cleaned));
-      if (cleaned && idx < elCodeCells.length - 1) {
-        elCodeCells[idx + 1].focus();
-      }
     });
-
-    cell.addEventListener('keydown', (e) => {
-      if (e.key === 'Backspace') {
-        if (cell.value) {
-          cell.value = '';
-          cell.classList.remove('has-val');
-        } else if (idx > 0) {
-          elCodeCells[idx - 1].value = '';
-          elCodeCells[idx - 1].classList.remove('has-val');
-          elCodeCells[idx - 1].focus();
-        }
-        e.preventDefault();
-      } else if (e.key === 'ArrowLeft' && idx > 0) {
-        elCodeCells[idx - 1].focus();
-        e.preventDefault();
-      } else if (e.key === 'ArrowRight' && idx < elCodeCells.length - 1) {
-        elCodeCells[idx + 1].focus();
-        e.preventDefault();
-      }
-    });
-
-    cell.addEventListener('paste', (e) => {
-      e.preventDefault();
-      const pasted = (e.clipboardData || window.clipboardData).getData('text') || '';
-      const clean = pasted.replace(/[^a-zA-Z0-9]/g, '').toUpperCase().slice(0, 6);
-      if (!clean) return;
-      clearAlert();
-      setPasscodeValue(clean);
-      const focusIdx = Math.min(elCodeCells.length - 1, clean.length);
-      elCodeCells[focusIdx].focus();
-    });
-
-    cell.addEventListener('focus', () => cell.select());
-  });
+  }
 
   // ---------- event wiring ----------
   if (elGateForm) elGateForm.addEventListener('submit', handleUnlockSubmit);
@@ -829,7 +785,7 @@ function initFightFilms() {
   }
   if (elDemoFillBtn) {
     elDemoFillBtn.addEventListener('click', () => {
-      setPasscodeValue(DEMO_PASSCODE);
+      setPasscodeValue(DEMO_PASSCODE_DISPLAY);
       elGateForm.requestSubmit();
     });
   }
